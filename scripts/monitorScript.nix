@@ -55,9 +55,9 @@ pkgs.writeShellScriptBin "monitorScript" ''
   }
 
   pc_layout() {
-    # DUMMY="HDMI-0"        # dummy plug
-    # BIG_DP="DP-2"         # big ultrawide
-    # SMALL_HDMI="HDMI-1"   # small screen
+    DUMMY="HDMI-0"        # dummy plug
+    BIG_DP="DP-2"         # big ultrawide
+    SMALL_HDMI="HDMI-1"   # small screen
     #
     # # Always bring up dummy as primary
     # # xrandr --output "$DUMMY" --auto --primary
