@@ -69,27 +69,6 @@ pkgs.writeShellScriptBin "monitorScript" ''
     DUMMY="HDMI-0"        # dummy plug
     BIG_DP="DP-2"         # big ultrawide
     SMALL_HDMI="HDMI-1"   # small screen
-    #
-    # # Always bring up dummy as primary
-    # # xrandr --output "$DUMMY" --auto --primary
-    # xrandr --output "$DUMMY" --off
-    #
-    #
-    # if is_connected "$BIG_DP"; then
-    #     # xrandr \
-    #         # --output "$BIG_DP" --auto --left-of "$DUMMY"
-    #
-    #     if is_connected "$SMALL_HDMI"; then
-    #         xrandr \
-    #             --output "$SMALL_HDMI" --auto --below "$BIG_DP"
-    #     else
-    #         xrandr --output "$SMALL_HDMI" --off
-    #     fi
-    # else
-    #     xrandr \
-    #         --output "$BIG_DP" --off \
-    #         --output "$SMALL_HDMI" --off
-    # fi
   }
 
   case "$1" in
