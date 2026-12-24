@@ -37,22 +37,33 @@ pkgs.writeShellScriptBin "monitorScript" ''
     fi
   }
 
+
   laptop_layout() {
-    INTERNAL="eDP-1"
+      INTERNAL="eDP-1"
+      HDMI="HDMI-1"
 
-    # HDMI=$(xrandr | awk '/^HDMI-[0-9]+ connected/{print $1; exit}')
-    HDMI="HDMI-1"
+      LID_STATE=$(cat /proc/acpi/button/lid/*/state 2>/dev/null | awk '{print $2}' | head -n1)
 
-    if is_connected "$HDMI"; then
-        xrandr \
-            --output "$HDMI" --auto --primary \
-            --output "$INTERNAL" --auto --below "$HDMI"
-    else
-        xrandr \
-            --output "$HDMI" --off \
-            --output "$INTERNAL" --auto --primary
-    fi
+      if is_connected "$HDMI"; then
+          if [ "$LID_STATE" = "closed" ]; then
+              # Lid closed: external display only
+              xrandr \
+                  --output "$INTERNAL" --off \
+                  --output "$HDMI" --auto --primary
+          else
+              # Lid open: both displays
+              xrandr \
+                  --output "$HDMI" --auto --primary \
+                  --output "$INTERNAL" --auto --below "$HDMI"
+          fi
+      else
+          # No external display: internal only
+          xrandr \
+              --output "$HDMI" --off \
+              --output "$INTERNAL" --auto --primary
+      fi
   }
+
 
   pc_layout() {
     DUMMY="HDMI-0"        # dummy plug
