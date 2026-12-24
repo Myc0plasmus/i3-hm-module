@@ -68,7 +68,7 @@ pkgs.writeShellScriptBin "monitorScript" ''
 
   pc_layout() {
       PROJECTOR="HDMI-0"
-      PROJECTOR_MODE="2560x1440"
+      PROJECTOR_MODE="2048x1152"
 
       if is_connected "$PROJECTOR"; then
           xrandr \
