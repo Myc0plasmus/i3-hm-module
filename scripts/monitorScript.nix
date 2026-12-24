@@ -65,11 +65,19 @@ pkgs.writeShellScriptBin "monitorScript" ''
   }
 
 
+
   pc_layout() {
-    DUMMY="HDMI-0"        # dummy plug
-    BIG_DP="DP-2"         # big ultrawide
-    SMALL_HDMI="HDMI-1"   # small screen
+      PROJECTOR="HDMI-0"
+      PROJECTOR_MODE="2560x1440"
+
+      if is_connected "$PROJECTOR"; then
+          xrandr \
+              --output "$PROJECTOR" --mode "$PROJECTOR_MODE" --primary
+      else
+          xrandr --output "$PROJECTOR" --off
+      fi
   }
+
 
   case "$1" in
     myc0plasmus)
